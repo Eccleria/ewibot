@@ -7,6 +7,7 @@
 - Feat: Ewibot now handle `uncaughtException`, `unhandledRejection` and `ShardError` more gracefully ([#417](https://github.com/Eccleria/ewibot/pull/417))
 - Update: set `/gift` dates to 2026-7 ([#483](https://github.com/Eccleria/ewibot/pull/483))
 - Upgrade: bump `eslint` ([#459](https://github.com/Eccleria/ewibot/pull/459))
+- Upgrade: bump `jest` ([#449](https://github.com/Eccleria/ewibot/pull/449))
 
 ## 7.3.0
 - CI: bump node version to `20.19.4` ([#447](https://github.com/Eccleria/ewibot/pull/447))
