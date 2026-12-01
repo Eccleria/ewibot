@@ -6,6 +6,7 @@
 - Feat: Ewibot can now answer questions when asked, with a random sentence from a predefined list ([#404](https://github.com/Eccleria/ewibot/issues/404)) ([#465](https://github.com/Eccleria/ewibot/pull/465))
 - Feat: Ewibot now handle `uncaughtException`, `unhandledRejection` and `ShardError` more gracefully ([#417](https://github.com/Eccleria/ewibot/pull/417))
 - Upgrade: bump `eslint` ([#459](https://github.com/Eccleria/ewibot/pull/459))
+- Upgrade: bump `jest` ([#449](https://github.com/Eccleria/ewibot/pull/449))
 
 ## 7.3.0
 - CI: bump node version to `20.19.4` ([#447](https://github.com/Eccleria/ewibot/pull/447))
