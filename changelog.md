@@ -1,6 +1,7 @@
 ﻿## 7.4.0
 - CI: bump ci node version to latest (24.14.1) ([#471](https://github.com/Eccleria/ewibot/pull/471))
 - Chore: bump `flatted` because of vulnerability ([#456](https://github.com/Eccleria/ewibot/pull/456)) ([s17](https://github.com/Eccleria/ewibot/security/dependabot/17))
+- Chore: bump `loadash` because of vulnerability ([#469](https://github.com/Eccleria/ewibot/pull/469)) ([s24](https://github.com/Eccleria/ewibot/security/dependabot/24))
 - Chore: move `jest` package to dev dependencies ([#471](https://github.com/Eccleria/ewibot/pull/471))
 - Chore: prettier ([482](https://github.com/Eccleria/ewibot/issues/482)) ([#484](https://github.com/Eccleria/ewibot/pull/484))
 - Dependabot: use custom labels on MR and prevent canvas patch MR ([#470](https://github.com/Eccleria/ewibot/issues/470)) ([#472](https://github.com/Eccleria/ewibot/pull/472)) ([#474](https://github.com/Eccleria/ewibot/pull/474))
