@@ -108,7 +108,6 @@ export const isAdmin = (authorId) => {
   return admins.includes(authorId);
 };
 
-console.log(process.env.DEBUG);
 export const isProduction = process.env.DEBUG === "yes" ? false : true;
 
 /**
