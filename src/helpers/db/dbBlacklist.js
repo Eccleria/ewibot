@@ -1,5 +1,5 @@
 const addBlacklist = (db, userId) => {
-  var found = db.data.blacklistUsers.includes(userId);
+  let found = db.data.blacklistUsers.includes(userId);
   if (!found) {
     db.data.blacklistUsers.push(userId);
     db.wasUpdated = true;
@@ -8,7 +8,7 @@ const addBlacklist = (db, userId) => {
 };
 
 const removeBlacklist = (db, userId) => {
-  const found = db.data.blacklistUsers.includes(userId);
+  let found = db.data.blacklistUsers.includes(userId);
   if (found) {
     db.data.blacklistUsers = db.data.blacklistUsers.filter(
       (item) => item !== userId,

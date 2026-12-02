@@ -5,6 +5,7 @@ import {
   addBlacklist,
   removeBlacklist,
   getBlacklist,
+  parseIdsIntoPings,
 } from "../helpers/index.js";
 import { PERSONALITY } from "../classes/personality.js";
 
@@ -51,14 +52,11 @@ const action = async (interaction) => {
 
   const whichCommand = interaction.options.getSubcommand();
   const bPerso = PERSONALITY.getPersonality().blacklist;
-  const toAdd = interaction.options.getUser(bPerso.add.userOption.name).id; // get user ID
-  const toRemove = interaction.options.getUser(
-    bPerso.remove.userOption.name,
-  ).id;
   let res;
   let allIds = [];
   switch (whichCommand) {
     case bPerso.add.name:
+      const toAdd = interaction.options.getUser(bPerso.add.userOption.name).id; // get user ID
       res = addBlacklist(db, toAdd);
       if (res) {
         console.log(
@@ -70,19 +68,22 @@ const action = async (interaction) => {
       }
       break;
     case bPerso.get.name:
-      getBlacklist(db).forEach((element) => {
-        allIds.push(toMention(element));
+      getBlacklist(db).map((element) => {
+        allIds.push(element);
       });
       if (allIds.length == 0) {
         await interactionReply(interaction, bPerso.get.response_null);
       } else {
         await interactionReply(
           interaction,
-          bPerso.get.response.concat(allIds.join("\n")),
+          bPerso.get.response + parseIdsIntoPings(allIds, '\n')
         );
       }
       break;
     case bPerso.remove.name:
+      const toRemove = interaction.options.getUser(
+        bPerso.remove.userOption.name,
+      ).id;
       res = removeBlacklist(db, toRemove);
       if (res) {
         console.log(
@@ -121,8 +122,5 @@ const blacklist = {
     "blacklist get",
   ],
 };
-
-// Util method to get user mention under the form <@UserId>
-const toMention = (userId) => `- <@${userId}>`;
 
 export default blacklist;
