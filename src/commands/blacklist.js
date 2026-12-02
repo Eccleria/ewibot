@@ -52,11 +52,13 @@ const action = async (interaction) => {
 
   const whichCommand = interaction.options.getSubcommand();
   const bPerso = PERSONALITY.getPersonality().blacklist;
+  let toAdd;
+  let toRemove;
   let res;
   let allIds = [];
   switch (whichCommand) {
     case bPerso.add.name:
-      const toAdd = interaction.options.getUser(bPerso.add.userOption.name).id; // get user ID
+      toAdd = interaction.options.getUser(bPerso.add.userOption.name).id; // get user ID
       res = addBlacklist(db, toAdd);
       if (res) {
         console.log(
@@ -76,14 +78,12 @@ const action = async (interaction) => {
       } else {
         await interactionReply(
           interaction,
-          bPerso.get.response + parseIdsIntoPings(allIds, '\n')
+          bPerso.get.response + parseIdsIntoPings(allIds, "\n"),
         );
       }
       break;
     case bPerso.remove.name:
-      const toRemove = interaction.options.getUser(
-        bPerso.remove.userOption.name,
-      ).id;
+      toRemove = interaction.options.getUser(bPerso.remove.userOption.name).id;
       res = removeBlacklist(db, toRemove);
       if (res) {
         console.log(
