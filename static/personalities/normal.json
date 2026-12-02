@@ -87,7 +87,7 @@
         }
       },
       "description": "Cette commande permet de gérer la blacklist d'Ewibot",
-      "error": "Une erreur inattendue est arrivée. Veuillez la signaler dans le salon <#975315013206171738>.",
+      "error": "Une erreur inattendue est arrivée. Veuillez la signaler dans le salon <#817069450670768199>.",
       "get": {
         "description": "Pour avoir la liste des personnes actuellement dans la blacklist",
         "response": "Les utilisateur·ices dans la blacklist sont :\n",
