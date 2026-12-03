@@ -92,7 +92,13 @@
         "description": "Pour avoir la liste des personnes actuellement dans la blacklist",
         "response": "Les utilisateur·ices dans la blacklist sont :\n",
         "response_null": "Il n'y a actuellement personne dans la blacklist.",
-        "name": "get"
+        "name": "get",
+        "userOption": {
+          "description": "Une personne dont vous souhaitez vérifier le statut",
+          "response_neg": "Cette personne n'est pas dans la blacklist.",
+          "response_pos": "Cette personne est bien enregistrée dans la blacklist.",
+          "name": "user"
+        }
       },
       "name": "blacklist",
       "remove": {
