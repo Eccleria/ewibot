@@ -4,9 +4,10 @@ import { interactionReply } from "ewilib";
 
 import {
   addBlacklist,
-  removeBlacklist,
   getBlacklist,
+  isBlacklistedUser,
   parseIdsIntoPings,
+  removeBlacklist,
 } from "../helpers/index.js";
 import { PERSONALITY } from "../classes/personality.js";
 
@@ -45,7 +46,15 @@ const command = new SlashCommandBuilder()
   .addSubcommand((subcommand) =>
     subcommand //get subcommand => returns the current blacklist state
       .setName(PERSONALITY.getPersonality().blacklist.get.name)
-      .setDescription(PERSONALITY.getPersonality().blacklist.get.description),
+      .setDescription(PERSONALITY.getPersonality().blacklist.get.description)
+      .addUserOption((option) =>
+        option
+          .setName(PERSONALITY.getPersonality().blacklist.get.userOption.name)
+          .setDescription(
+            PERSONALITY.getPersonality().blacklist.get.userOption.description,
+          )
+          .setRequired(false),
+      ),
   );
 
 const action = async (interaction) => {
@@ -71,46 +80,61 @@ const action = async (interaction) => {
         await interactionReply(interaction, bPerso.add.response_neg);
       }
       break;
-    case bPerso.get.name:
-      getBlacklist(db).map((element) => {
-        allIds.push(element);
-      });
-      if (allIds.length == 0) {
-        await interactionReply(interaction, bPerso.get.response_null);
-      } else {
-        if (
-          (bPerso.get.response + parseIdsIntoPings(allIds, "\n")).length <=
-          MAX_MESSAGE_LENGTH
-        ) {
-          await interactionReply(
-            interaction,
-            bPerso.get.response + parseIdsIntoPings(allIds, "\n"),
-          );
-        } else {
-          // This assumes that the personality message is not too long on its own and sends the initial response
-          await interactionReply(interaction, bPerso.get.response);
 
-          let allPings = parseIdsIntoPings(allIds, " ").split(" "); //format ids
-          //loop as long as all ids haven't been sent out
-          while (allPings.length > 0) {
-            let message = "";
-            //loop while there is still available characters in the message
-            while (
-              !allPings.length == 0 &&
-              message.length + allPings[0].length <= MAX_MESSAGE_LENGTH
-            ) {
-              message = message + allPings[0] + "\n";
-              allPings.shift(); //remove first
+    case bPerso.get.name:
+      //user specified an id to check
+      if (interaction.options.getUser(bPerso.get.userOption.name) != null) {
+        await interactionReply(
+          interaction,
+          isBlacklistedUser(
+            db,
+            interaction.options.getUser(bPerso.get.userOption.name).id,
+          )
+            ? bPerso.get.userOption.response_pos //user is in blacklist
+            : bPerso.get.userOption.response_neg, //user is not in blacklist
+        );
+      } else {
+        getBlacklist(db).map((element) => {
+          allIds.push(element);
+        });
+        if (allIds.length == 0) {
+          await interactionReply(interaction, bPerso.get.response_null);
+        } else {
+          if (
+            (bPerso.get.response + parseIdsIntoPings(allIds, "\n")).length <=
+            MAX_MESSAGE_LENGTH
+          ) {
+            await interactionReply(
+              interaction,
+              bPerso.get.response + parseIdsIntoPings(allIds, "\n"),
+            );
+          } else {
+            // This assumes that the personality message is not too long on its own and sends the initial response
+            await interactionReply(interaction, bPerso.get.response);
+
+            let allPings = parseIdsIntoPings(allIds, " ").split(" "); //format ids
+            //loop as long as all ids haven't been sent out
+            while (allPings.length > 0) {
+              let message = "";
+              //loop while there is still available characters in the message
+              while (
+                !allPings.length == 0 &&
+                message.length + allPings[0].length <= MAX_MESSAGE_LENGTH
+              ) {
+                message = message + allPings[0] + "\n";
+                allPings.shift(); //remove first
+              }
+              // This method allows the bot to send additional messages after the initial response
+              await interaction.followUp({
+                content: message,
+                flags: MessageFlags.Ephemeral,
+              });
             }
-            // This method allows the bot to send additional messages after the initial response
-            await interaction.followUp({
-              content: message,
-              flags: MessageFlags.Ephemeral,
-            });
           }
         }
       }
       break;
+
     case bPerso.remove.name:
       toRemove = interaction.options.getUser(bPerso.remove.userOption.name).id;
       res = removeBlacklist(db, toRemove);

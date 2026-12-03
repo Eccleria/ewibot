@@ -68,7 +68,13 @@
         "description": "Petit·e curieux·se, tu veux savoir qui j'ignore ?",
         "response": "Les utilisateur.ices ~~qui n'auront pas de cadeau à Noël~~ qui sont dans la blacklist sont :\n",
         "response_null": "Tout le monde a été sage, il n'y a actuellement personne dans la blacklist",
-        "name": "get"
+        "name": "get",
+        "userOption": {
+          "description": "Cette personne est-elle toujours dans mes bonnes grâces ?",
+          "response_neg": "Cette personne s'est bien comportée ... pour l'instant.",
+          "response_pos": "Cette personne est bien enregistrée dans la blacklist.",
+          "name": "user"
+        }
       },
       "name": "blacklist",
       "remove": {
