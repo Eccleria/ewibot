@@ -66,7 +66,6 @@ const action = async (interaction) => {
   let toAdd;
   let toRemove;
   let res;
-  let allIds = [];
   switch (whichCommand) {
     case bPerso.add.name:
       toAdd = interaction.options.getUser(bPerso.add.userOption.name).id; // get user ID
@@ -94,9 +93,9 @@ const action = async (interaction) => {
             : bPerso.get.userOption.response_neg, //user is not in blacklist
         );
       } else {
-        getBlacklist(db).map((element) => {
-          allIds.push(element);
-        });
+        const allIds = getBlacklist(db).reduce((acc, element) => {
+          return [...acc, element];
+        }, []); // [] est la valeur initiale de acc
         if (allIds.length == 0) {
           await interactionReply(interaction, bPerso.get.response_null);
         } else {
@@ -112,16 +111,16 @@ const action = async (interaction) => {
             // This assumes that the personality message is not too long on its own and sends the initial response
             await interactionReply(interaction, bPerso.get.response);
 
-            let allPings = parseIdsIntoPings(allIds, " ").split(" "); //format ids
+            let allPings = parseIdsIntoPings(allIds, "\n ").split(" "); //format ids
             //loop as long as all ids haven't been sent out
             while (allPings.length > 0) {
               let message = "";
               //loop while there is still available characters in the message
               while (
-                !allPings.length == 0 &&
+                allPings.length != 0 &&
                 message.length + allPings[0].length <= MAX_MESSAGE_LENGTH
               ) {
-                message = message + allPings[0] + "\n";
+                message = message + allPings[0];
                 allPings.shift(); //remove first
               }
               // This method allows the bot to send additional messages after the initial response

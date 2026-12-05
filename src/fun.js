@@ -294,11 +294,12 @@ const isLuciferAge = (content) => {
  * @returns {boolean} True if the content is a question
  */
 const isQuestion = (content) => {
-  const questRegex = new RegExp(/^<@&\d+> +est[-| ]ce .+ ?/gim); //regex for a mention <@...> and a question
+  const questRegex = new RegExp(/^<@\d+> +est[-| ]ce .+ ?/gim); //regex for a mention <@...> and a question
   const questResult = questRegex.exec(content); //check if contains a question
 
-  if (questResult != null) questResult.lastIndex = 0; //set first index to look at to zero
-  return questResult != null;
+  const isQuestNotNull = questResult != null;
+  if (isQuestNotNull) questResult.lastIndex = 0; //set first index to look at to zero
+  return isQuestNotNull;
 };
 
 const reactToContentEmotes = async (message, server, today, foundEmotes) => {
