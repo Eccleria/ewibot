@@ -112,23 +112,25 @@ const action = async (interaction) => {
             await interactionReply(interaction, bPerso.get.response);
 
             let allPings = parseIdsIntoPings(allIds, "\n ").split(" "); //format ids
-            //loop as long as all ids haven't been sent out
-            while (allPings.length > 0) {
-              let message = "";
-              //loop while there is still available characters in the message
-              while (
-                allPings.length != 0 &&
-                message.length + allPings[0].length <= MAX_MESSAGE_LENGTH
-              ) {
-                message = message + allPings[0];
-                allPings.shift(); //remove first
+            let message = "";
+            for (let x = 0; x < allPings.length; x++) {
+              //loop over all ids
+              if (message.length + allPings[x].length <= MAX_MESSAGE_LENGTH) {
+                message += allPings[x];
+              } else {
+                //send message when at full capacity
+                await interaction.followUp({
+                  content: message,
+                  flags: MessageFlags.Ephemeral,
+                });
+                message = allPings[x]; //set next message to this ping
               }
-              // This method allows the bot to send additional messages after the initial response
-              await interaction.followUp({
-                content: message,
-                flags: MessageFlags.Ephemeral,
-              });
             }
+            //make sure that the last message is sent
+            await interaction.followUp({
+              content: message,
+              flags: MessageFlags.Ephemeral,
+            });
           }
         }
       }
