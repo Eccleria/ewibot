@@ -23,6 +23,7 @@ import { createButton } from "../utils.js";
 import {
   addGiftSeparator,
   addGiftUser,
+  cleanGiftData,
   getGiftMessage,
   getGiftUsers,
   isGiftUser,
@@ -160,7 +161,7 @@ export const setGiftTimeoutLoop = (client) => {
   const timeToMidnight = tomorrowMidnight.diff(dayjs());
   const dayMs = 86400000;
 
-  const sendMessage = () => {
+  const giftTimeoutSwitchCase = () => {
     const today = dayjs();
     if (
       xmasDate.month() === today.month() &&
@@ -183,14 +184,15 @@ export const setGiftTimeoutLoop = (client) => {
       cleanDate.date() === today.date()
     ) {
         // clean database using specific helper
-      cleanGiftData();
+      cleanGiftData(client.db);
+      console.log("gift db cleaned");
     }
   };
 
   setTimeout(() => {
-    sendMessage();
+    giftTimeoutSwitchCase();
     setInterval(() => {
-      sendMessage();
+      giftTimeoutSwitchCase();
     }, dayMs);
   }, timeToMidnight);
 };
