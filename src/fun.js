@@ -103,6 +103,7 @@ const magic8Answers = [
   "Ma boule de cristal est en réparation",
   "```    _____     \n __/ ___ \\___\n(o__/   \\_))_)```", //an ascii worm
   "Peut-être",
+  "Peut-être Mikasa, peut-être",
   "Les feuilles de thé ne sont pas en votre faveur",
   "Probablement pas",
   "Définitivement pas",
@@ -294,7 +295,8 @@ const isLuciferAge = (content) => {
  * @returns {boolean} True if the content is a question
  */
 const isQuestion = (content) => {
-  const questRegex = new RegExp(/^<@\d+> +est[-| ]ce .+ ?/gim); //regex for a mention <@...> and a question
+  const regexBuilder = `^<@${process.env.CLIENTID}> +est[-| ]ce .+ ?`;
+  const questRegex = new RegExp(regexBuilder, "gim"); //regex for a mention <@...> and a question
   const questResult = questRegex.exec(content); //check if contains a question
 
   const isQuestNotNull = questResult != null;
