@@ -148,7 +148,8 @@ export const setGiftTimeoutLoop = (client) => {
   const xmasDate = dayjs(new Date(2026, 11, 25, 1)); //xmas date when to send
   const nyDate = dayjs(new Date(2027, 0, 1, 1)); //new year date
   const switchDate = dayjs(new Date(2027, 11, 27, 1)); //add separator to messages
-
+  const cleanDate = dayjs(new Date(2027, 0, 7, 1)); //day when gift db is flushed
+  
   const tomorrowMidnight = dayjs()
     .add(1, "day")
     .hour(0)
@@ -177,6 +178,12 @@ export const setGiftTimeoutLoop = (client) => {
       switchDate.date() === today.date()
     ) {
       addSeparationToDb(client);
+    } else if (
+      cleanDate.month() === today.month() &&
+      cleanDate.date() === today.date()
+    ) {
+        // clean database using specific helper
+      cleanGiftData();
     }
   };
 
