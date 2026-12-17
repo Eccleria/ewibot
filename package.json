@@ -1,25 +1,28 @@
 {
   "name": "ewibot",
-  "version": "7.1.0",
+  "version": "7.4.0",
   "main": "bot.js",
   "type": "module",
   "license": "MIT",
   "dependencies": {
     "canvas": "^3.2.1",
     "dayjs": "^1.11.20",
-    "discord.js": "14.25.1",
+    "discord.js": "14.26.3",
     "dotenv": "^17.2.3",
     "ewilib": "https://github.com/Eccleria/ewilib",
     "gif-encoder-2": "^1.0.5",
-    "jest": "^30.2.0",
     "lowdb": "^7.0.1",
     "nodemon": "^3.1.14",
     "tidy-url": "Eccleria/tidy-url"
   },
   "devDependencies": {
-    "eslint": "^9.28.0",
+    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.1.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-plugin-node": "^11.1.0",
+    "globals": "^17.4.0",
+    "jest": "^30.5.2",
     "prettier": "^3.5.3"
   },
   "scripts": {

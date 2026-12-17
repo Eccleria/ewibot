@@ -11,6 +11,13 @@ import {
 } from "./db/dbBirthday.js";
 
 import {
+  addBlacklist,
+  getBlacklist,
+  isBlacklistedUser,
+  removeBlacklist,
+} from "./db/dbBlacklist.js";
+
+import {
   getEventRoles,
   addEventRole,
   updateEventRoleMessageId,
@@ -76,36 +83,52 @@ import {
 } from "./db/dbStats.js";
 
 import {
+  //API
+  fetchSpamThread,
+  fetchThread,
   //Misc
   clearURL,
   gifRecovery,
   hasApology,
   isAdmin,
+  isProduction,
   isReleasedCommand,
   isSentinelle,
   parseEmoji,
   parseUnixTimestamp,
+  parseIdsIntoPings,
   removeEmote,
   removePunctuation,
   replaceLineBreak,
+  sendBotSpamEmbed,
   setupEmbed,
+  //gif
+  getHelloGif,
 } from "./utils.js";
 
 export {
   // utils
+  //API
+  fetchSpamThread,
+  fetchThread,
   //Misc
   clearURL,
   gifRecovery,
   hasApology,
   isAdmin,
+  isProduction,
   isReleasedCommand,
   isSentinelle,
   parseEmoji,
   parseUnixTimestamp,
+  parseIdsIntoPings,
   removeEmote,
   removePunctuation,
   replaceLineBreak,
+  sendBotSpamEmbed,
   setupEmbed,
+  //Gif
+  getHelloGif,
   // dbHelper
   //apology
   isApologyUser,
@@ -115,6 +138,11 @@ export {
   addBirthday,
   isBirthdayDate,
   removeBirthday,
+  //blacklist
+  addBlacklist,
+  getBlacklist,
+  isBlacklistedUser,
+  removeBlacklist,
   //eventRoles
   getEventRoles,
   addEventRole,
