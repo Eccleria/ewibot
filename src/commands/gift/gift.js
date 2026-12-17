@@ -93,7 +93,7 @@ const giftInteractionCreation = async (client, type) => {
   // handle the interaction creation once giftRecursiveTimeout is finished
   //get commons data
   const server =
-    process.env.DEBUG === "yes" ? COMMONS.getTest() : COMMONS.getProd(); //get commons data
+    process.env.TEST === "yes" ? COMMONS.getTest() : COMMONS.getProd(); //get commons data
 
   const guild = await fetchGuild(client, server.guildId);
   const channel = await fetchChannel(

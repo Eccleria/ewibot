@@ -20,7 +20,7 @@ export const initBirthdays = (client, tomorrowDiff, frequency) => {
   setTimeout(async () => {
     // init birthday check
     const server =
-      process.env.DEBUG === "yes" ? COMMONS.getTest() : COMMONS.getProd();
+      process.env.TEST === "yes" ? COMMONS.getTest() : COMMONS.getProd();
     const channel = await fetchChannel(
       client.channels,
       server.randomfloodChannelId,
