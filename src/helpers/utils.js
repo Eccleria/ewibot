@@ -109,7 +109,7 @@ export const isAdmin = (authorId) => {
   return admins.includes(authorId);
 };
 
-export const isProduction = process.env.DEBUG === "yes" ? false : true;
+export const isProduction = process.env.TEST === "yes" ? false : true;
 
 /**
  * Return if command has been released or not

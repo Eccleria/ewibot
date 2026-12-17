@@ -89,7 +89,7 @@ Next, you need to download every dependancy that the bot need. To do so, you nee
 > This command installs all the libraries required, such as `discord.js`.
 
 Now, you need to setup the `.env` file. Create it with `touch .env`and use the [.env.example](.env.example) as a template (you can copy the `.env.example` content and paste it in `.env` file).
-The *DEBUG* line needs to be set as **yes** if you have only a bot used for development (used on a Discord test server), and **no** if you will host Ewibot on the `Ewilan` Discord Server.
+The *TEST* line needs to be set as **yes** if you have only a bot used for development (used on a Discord test server), and **no** if you will host Ewibot on the `Ewilan` Discord Server.
 
 For the database, you need to create the `.db.json` file in the [database folder](./db).
 When created, you can repeate the same process for `.env` file: copy the content of the [.db.json.example](./db/db.json.example) and paste it in the newly created file.

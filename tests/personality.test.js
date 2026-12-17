@@ -1,6 +1,6 @@
 import { describe, expect, test } from "@jest/globals";
 
-import { Personality, PERSONALITY } from "../src/personality.js";
+import { Personality, PERSONALITY } from "../src/classes/personality.js";
 
 describe("Personality", () => {
   test("Singleton exists", () => {
@@ -13,17 +13,17 @@ describe("Personality", () => {
   const p = new Personality("nom", "personalité", "annonces", "couleurs", personalities);
 
   test("Correct init", () => {
-    expect(p.name).toBe("nom");
-    expect(p.personality).toBe("personalité");
-    expect(p.announces).toBe("annonces");
-    expect(p.colors).toBe("couleurs");
-    expect(p.personalities).toStrictEqual(personalities);
+    expect(p._name).toBe("nom");
+    expect(p._personality).toBe("personalité");
+    expect(p._announces).toBe("annonces");
+    expect(p._colors).toBe("couleurs");
+    expect(p._personalities).toStrictEqual(personalities);
   });
 
   test("setPersonality", () => {
     p.setPersonality("fun", perso);
-    expect(p.name).toBe("fun");
-    expect(p.personality).toStrictEqual(perso);
+    expect(p._name).toBe("fun");
+    expect(p._personality).toStrictEqual(perso);
   });
 
   test("getPersonnality", () => {
