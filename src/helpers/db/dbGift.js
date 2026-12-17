@@ -150,7 +150,7 @@ const cleanGiftData = (db) => {
   data.messages = [];
   data.users = [];
   db.wasUpdated = true;
-}
+};
 
 export {
   addGiftMessage,
