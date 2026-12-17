@@ -7,6 +7,7 @@
 - Dependabot: use custom labels on MR and prevent canvas patch MR ([#470](https://github.com/Eccleria/ewibot/issues/470)) ([#472](https://github.com/Eccleria/ewibot/pull/472)) ([#474](https://github.com/Eccleria/ewibot/pull/474))
 - Feat: Ewibot can now answer questions when asked, with a random sentence from a predefined list ([#404](https://github.com/Eccleria/ewibot/issues/404)) ([#465](https://github.com/Eccleria/ewibot/pull/465))
 - Feat: Ewibot now handle `uncaughtException`, `unhandledRejection` and `ShardError` more gracefully ([#417](https://github.com/Eccleria/ewibot/pull/417))
+- Feat: admins can now blacklist users so that Ewibot ignores them ([#464](https://github.com/Eccleria/ewibot/issues/464)) ([#479](https://github.com/Eccleria/ewibot/pull/479))
 - Update: set `/gift` dates to 2026-7 ([#483](https://github.com/Eccleria/ewibot/pull/483))
 - Upgrade: bump `eslint` ([#459](https://github.com/Eccleria/ewibot/pull/459))
 - Upgrade: bump `jest` ([#449](https://github.com/Eccleria/ewibot/pull/449))
