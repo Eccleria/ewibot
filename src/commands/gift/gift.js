@@ -29,6 +29,7 @@ import {
   isGiftUser,
   removeGiftMessage,
   removeGiftUser,
+  sendBotSpamEmbed,
 } from "../../helpers/index.js";
 import { COMMONS } from "../../classes/commons.js";
 import { PERSONALITY } from "../../classes/personality.js";
@@ -150,7 +151,7 @@ export const setGiftTimeoutLoop = (client) => {
   const nyDate = dayjs(new Date(2027, 0, 1, 1)); //new year date
   const switchDate = dayjs(new Date(2026, 11, 27, 1)); //add separator to messages
   const cleanDate = dayjs(new Date(2027, 0, 7, 1)); //day when gift db is flushed
-  
+
   const tomorrowMidnight = dayjs()
     .add(1, "day")
     .hour(0)
@@ -161,7 +162,7 @@ export const setGiftTimeoutLoop = (client) => {
   const timeToMidnight = tomorrowMidnight.diff(dayjs());
   const dayMs = 86400000;
 
-  const giftTimeoutSwitchCase = () => {
+  const giftTimeoutSwitchCase = async () => {
     const today = dayjs();
     if (
       xmasDate.month() === today.month() &&
@@ -183,9 +184,16 @@ export const setGiftTimeoutLoop = (client) => {
       cleanDate.month() === today.month() &&
       cleanDate.date() === today.date()
     ) {
-        // clean database using specific helper
+      // clean database using specific helper
       cleanGiftData(client.db);
-      console.log("gift db cleaned");
+
+      // send spam
+      const server = COMMONS.fetchFromEnv();
+      const guild = await fetchGuild(client, server.guildId);
+      const spamChannel = await fetchSpamThread(guild);
+      const msg = "gift db should be cleaned";
+      console.log(msg);
+      sendBotSpamEmbed(spamChannel, msg, COMMONS.getOk());
     }
   };
 
