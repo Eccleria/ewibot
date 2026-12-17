@@ -24,6 +24,7 @@ import {
   addGiftSeparator,
   addGiftUser,
   cleanGiftData,
+  fetchSpamThread,
   getGiftMessage,
   getGiftUsers,
   isGiftUser,
