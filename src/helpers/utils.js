@@ -63,9 +63,10 @@ const apologyRegex = new RegExp( //regex for apology detection
 
 export const hasApology = (sanitizedContent) => {
   let apologyResult = apologyRegex.exec(sanitizedContent); //check if contains apology
-  if (process.env.DEBUGLOGS === "yes")
+  if (process.env.DEBUGLOGS === "yes") {
+    console.log([sanitizedContent]);
     console.log("apologyResult", apologyResult);
-
+  }
   apologyRegex.lastIndex = 0; //reset lastIndex, needed for every check
   while (apologyResult !== null) {
     //if found apology
@@ -108,7 +109,7 @@ export const isAdmin = (authorId) => {
   return admins.includes(authorId);
 };
 
-export const isProduction = process.env.DEBUG === "yes" ? false : true;
+export const isProduction = process.env.TEST === "yes" ? false : true;
 
 /**
  * Return if command has been released or not

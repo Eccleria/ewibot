@@ -133,7 +133,7 @@ client.once(Events.ClientReady, async () => {
   initBirthdays(client, tomorrowDiff, frequency);
 });
 
-// listeners for DEBUG
+// listeners for TEST
 process.on("unhandledRejection", onUnhandledRejection);
 process.on("uncaughtException", onUncaughtException);
 client.on(Events.ShardError, onShardError);

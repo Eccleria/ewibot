@@ -21,7 +21,7 @@ const colorList = [
 
 const shuffleRoleColor = async (client) => {
   const server =
-    process.env.DEBUG === "yes" ? COMMONS.getTest() : COMMONS.getProd(); //get commons data
+    process.env.TEST === "yes" ? COMMONS.getTest() : COMMONS.getProd(); //get commons data
 
   const roles = Object.values(server.roles); // list of roles
   const guild = await fetchGuild(client, server.guildId);
@@ -55,7 +55,7 @@ const action = async (interaction) => {
   const perso = PERSONALITY.getPersonality().shuffle;
 
   const server =
-    process.env.DEBUG === "yes" ? COMMONS.getTest() : COMMONS.getProd(); //get commons data
+    process.env.TEST === "yes" ? COMMONS.getTest() : COMMONS.getProd(); //get commons data
 
   if (subcommand === perso.startstop.name) {
     //startstop

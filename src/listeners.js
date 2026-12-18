@@ -148,7 +148,7 @@ const onPublicMessage = (message, currentServer) => {
   if (
     author.id === process.env.CLIENTID || // ignoring message from himself
     !currentServer || // ignoring if wrong guild
-    (process.env.DEBUG === "yes" && currentServer.name === "prod") // ignoring if debug && prod
+    (process.env.TEST === "yes" && currentServer.name === "prod") // ignoring if debug && prod
   )
     return;
 
