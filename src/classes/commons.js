@@ -9,12 +9,12 @@ const commons = JSON.parse(readFileSync("static/commons.json"));
  * Class giving access to commons.json data for all bot files
  */
 export class Commons {
-  constructor(test, prod, shared) {
+  constructor(test, prod, shared, colors = Colors) {
     this._test = test;
     this._prod = prod;
     this._shared = shared;
-    this._OK = Colors.DarkGreen;
-    this._KO = Colors.Red;
+    this._OK = colors.DarkGreen;
+    this._KO = colors.Red;
   }
 
   /**
