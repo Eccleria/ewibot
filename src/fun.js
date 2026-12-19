@@ -260,18 +260,22 @@ export const isAbcd = (content) => {
   if (words.length >= 4) {
     // Need at least 4 words
     const reduced = words.reduce(
-      (precedent, current) => {
+      (precedent, current, idx) => {
         const unicodeWord = current.charCodeAt(0);
         if (current.length === 0) return precedent; //skip empty words
         if (unicodeWord >= 97 && unicodeWord <= 122)
           return {
             latestUnicode: unicodeWord,
             isAbcd: precedent.isAbcd && unicodeWord > precedent.latestUnicode,
+            index: idx
           };
-        else return { latestUnicode: unicodeWord, isAbcd: false };
+        else return { latestUnicode: unicodeWord, isAbcd: false, index: idx };
       },
-      { latestUnicode: null, isAbcd: true },
+      { latestUnicode: null, isAbcd: true, index: 0 },
     );
+
+    if (reduced.index < 3)
+      return false
     return reduced.isAbcd;
   }
   return false;
