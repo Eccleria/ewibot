@@ -23,7 +23,7 @@ jobs:
   test:
     executor:
       name: node/default
-      tag: '20.18.3'
+      tag: '24.14.1'
     steps:
       - checkout
       - node/install-packages:
