@@ -29,6 +29,8 @@ jobs:
       - node/install-packages:
           pkg-manager: yarn
       - run: yarn run test
+      - store_test_results:
+          path: tests/test-results
 workflows:
   commit_workflow:
     jobs:
