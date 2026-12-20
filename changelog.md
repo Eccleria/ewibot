@@ -1,6 +1,6 @@
 ﻿### 7.4.1
 - Chore: remove `dotenv` ads in console ([#502](https://github.com/Eccleria/ewibot/pull/502))
-
+- Fix: missing mod `perms` on `/blacklist` commands ([#499](https://github.com/Eccleria/ewibot/issues/499)) ([#501](https://github.com/Eccleria/ewibot/pull/501))
 
 ## 7.4.0
 - CI: bump ci node version to latest (24.14.1) ([#471](https://github.com/Eccleria/ewibot/pull/471))
