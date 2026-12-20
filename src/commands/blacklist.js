@@ -14,6 +14,7 @@ import { PERSONALITY } from "../classes/personality.js";
 const command = new SlashCommandBuilder()
   .setName(PERSONALITY.getPersonality().blacklist.name)
   .setDescription(PERSONALITY.getPersonality().blacklist.description)
+  .setDefaultMemberPermissions(0x0000010000000000)
   .addSubcommand((subcommand) =>
     subcommand // add subcommand => add a user to the blacklist
       .setName(PERSONALITY.getPersonality().blacklist.add.name)
