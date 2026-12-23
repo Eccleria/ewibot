@@ -1,5 +1,6 @@
 ﻿### 7.4.1
 - Chore: remove `dotenv` ads in console ([#502](https://github.com/Eccleria/ewibot/pull/502))
+- Fix: missing mod `perms` on `/blacklist` commands ([#499](https://github.com/Eccleria/ewibot/issues/499)) ([#501](https://github.com/Eccleria/ewibot/pull/501))
 - Update: add an auto cleanup after gift session is done ([#421](https://github.com/Eccleria/ewibot/issues/421)) ([#488](https://github.com/Eccleria/ewibot/pull/488))
 
 ## 7.4.0
