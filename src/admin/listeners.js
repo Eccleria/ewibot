@@ -30,7 +30,7 @@ export const onMessageUpdate = async (oldMessage, newMessage) => {
   const currentServer = COMMONS.fetchFromGuildId(newMessage.guildId);
   if (newMessage.channelId === currentServer.logThreadId) return;
 
-  if (process.env.DEBUG === "no" && isTestServer(newMessage)) return; //if in prod && modif in test server
+  if (process.env.TEST === "no" && isTestServer(newMessage)) return; //if in prod && modif in test server
 
   //check for content modif
   const oldContent = oMessage.content;

@@ -252,7 +252,7 @@ const hello = [
   "👋",
 ];
 
-const isAbcd = (content) => {
+export const isAbcd = (content) => {
   // Check if message content is having all words first letters in alphabetic order
   const replaced = replaceLineBreak(content, " ");
   const words = replaced.split(" "); //split message content into a list of words
@@ -260,18 +260,22 @@ const isAbcd = (content) => {
   if (words.length >= 4) {
     // Need at least 4 words
     const reduced = words.reduce(
-      (precedent, current) => {
+      (precedent, current, idx) => {
         const unicodeWord = current.charCodeAt(0);
         if (current.length === 0) return precedent; //skip empty words
         if (unicodeWord >= 97 && unicodeWord <= 122)
           return {
             latestUnicode: unicodeWord,
             isAbcd: precedent.isAbcd && unicodeWord > precedent.latestUnicode,
+            index: idx
           };
-        else return { latestUnicode: unicodeWord, isAbcd: false };
+        else return { latestUnicode: unicodeWord, isAbcd: false, index: idx };
       },
-      { latestUnicode: null, isAbcd: true },
+      { latestUnicode: null, isAbcd: true, index: 0 },
     );
+
+    if (reduced.index < 3)
+      return false
     return reduced.isAbcd;
   }
   return false;

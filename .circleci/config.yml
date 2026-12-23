@@ -20,8 +20,20 @@ jobs:
       - node/install-packages:
           pkg-manager: yarn
       - run: yarn run prettier
+  test:
+    executor:
+      name: node/default
+      tag: '24.14.1'
+    steps:
+      - checkout
+      - node/install-packages:
+          pkg-manager: yarn
+      - run: yarn run test
+      - store_test_results:
+          path: tests/test-results
 workflows:
   commit_workflow:
     jobs:
       - lint
       - prettier
+      - test
