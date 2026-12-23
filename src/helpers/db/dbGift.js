@@ -148,7 +148,6 @@ const cleanGiftData = (db) => {
   const data = db.data.gift;
 
   data.messages = [];
-  data.users = [];
   db.wasUpdated = true;
 };
 
