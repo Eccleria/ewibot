@@ -33,6 +33,7 @@ import {
   removeGiftMessage,
   getGiftMessage,
   addGiftSeparator,
+  cleanGiftData,
 } from "./db/dbGift.js";
 
 import {
@@ -157,6 +158,7 @@ export {
   removeGiftMessage,
   getGiftMessage,
   addGiftSeparator,
+  cleanGiftData,
   //ignore
   addIgnoredChannel,
   isIgnoredChannel,

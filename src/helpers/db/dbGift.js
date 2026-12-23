@@ -144,10 +144,18 @@ const addGiftSeparator = (db, separator) => {
   });
 };
 
+const cleanGiftData = (db) => {
+  const data = db.data.gift;
+
+  data.messages = [];
+  db.wasUpdated = true;
+};
+
 export {
   addGiftMessage,
   removeGiftMessage,
   isMessageRecipient,
   getGiftMessage,
   addGiftSeparator,
+  cleanGiftData,
 };
