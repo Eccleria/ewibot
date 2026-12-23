@@ -1,7 +1,13 @@
-﻿## 7.4.0
+﻿### 7.4.1
+- Chore: remove `dotenv` ads in console ([#502](https://github.com/Eccleria/ewibot/pull/502))
+- Fix: missing mod `perms` on `/blacklist` commands ([#499](https://github.com/Eccleria/ewibot/issues/499)) ([#501](https://github.com/Eccleria/ewibot/pull/501))
+- Update: add an auto cleanup after gift session is done ([#421](https://github.com/Eccleria/ewibot/issues/421)) ([#488](https://github.com/Eccleria/ewibot/pull/488))
+
+## 7.4.0
 - CI: bump ci node version to latest (24.14.1) ([#471](https://github.com/Eccleria/ewibot/pull/471))
-- Chore: bump `flatted` because of vulnerability ([#456](https://github.com/Eccleria/ewibot/pull/456)) ([s17](https://github.com/Eccleria/ewibot/security/dependabot/17))
-- Chore: bump `loadash` because of vulnerability ([#469](https://github.com/Eccleria/ewibot/pull/469)) ([s24](https://github.com/Eccleria/ewibot/security/dependabot/24))
+- Chore: 
+  - bump `flatted` because of vulnerability ([#456](https://github.com/Eccleria/ewibot/pull/456)) ([s17](https://github.com/Eccleria/ewibot/security/dependabot/17))
+  - bump `loadash` because of vulnerability ([#469](https://github.com/Eccleria/ewibot/pull/469)) ([s24](https://github.com/Eccleria/ewibot/security/dependabot/24))
 - Chore: move `jest` package to dev dependencies ([#471](https://github.com/Eccleria/ewibot/pull/471))
 - Chore: prettier ([482](https://github.com/Eccleria/ewibot/issues/482)) ([#484](https://github.com/Eccleria/ewibot/pull/484))
 - Dependabot: use custom labels on MR and prevent canvas patch MR ([#470](https://github.com/Eccleria/ewibot/issues/470)) ([#472](https://github.com/Eccleria/ewibot/pull/472)) ([#474](https://github.com/Eccleria/ewibot/pull/474))
@@ -12,6 +18,11 @@
 - Upgrade: bump `eslint` ([#459](https://github.com/Eccleria/ewibot/pull/459))
 - Upgrade: bump `jest` ([#449](https://github.com/Eccleria/ewibot/pull/449))
 - Upgrade: bump `tidy-url` ([#478](https://github.com/Eccleria/ewibot/issues/478)) ([#486](https://github.com/Eccleria/ewibot/pull/486))
+- Update: set `/gift` dates to 2026-7 ([#483](https://github.com/Eccleria/ewibot/pull/483))
+- Upgrade: 
+  - bump `eslint` ([#459](https://github.com/Eccleria/ewibot/pull/459))
+  - bump `jest` ([#449](https://github.com/Eccleria/ewibot/pull/449))
+  - bump `tidy-url` ([#478](https://github.com/Eccleria/ewibot/issues/478)) ([#486](https://github.com/Eccleria/ewibot/pull/486))
 
 ## 7.3.0
 - CI: bump node version to `20.19.4` ([#447](https://github.com/Eccleria/ewibot/pull/447))
@@ -21,7 +32,7 @@
 - Update: `isABCD` now ignore sanitized words when they are empty ([#448](https://github.com/Eccleria/ewibot/issues/448)) ([#455](https://github.com/Eccleria/ewibot/pull/455))
 - Upgrade: bump dependencies `dayjs`, `discordjs`, `nodemon`, `tidy-url` ([#450](https://github.com/Eccleria/ewibot/pull/450)) ([#433](https://github.com/Eccleria/ewibot/pull/433)) ([#439](https://github.com/Eccleria/ewibot/pull/439)) ([#438](https://github.com/Eccleria/ewibot/pull/438)) 
 
-## 7.2.1
+### 7.2.1
 - Fix: order not matching betweens `buttons` and `all-roles` description in `embed` ([#445](https://github.com/Eccleria/ewibot/pull/445))
 
 ## 7.2.0
@@ -43,7 +54,7 @@
 	- object attributes now have `_` as a prefix
 - Remove: unused functions left from Ewibot slicing ([#406](https://github.com/Eccleria/ewibot/pull/406))
 
-## 7.0.0
+# 7.0.0
 - Core: slice Ewibot in 2, moderation part now in Sil' Afian ([Ewibot](https://github.com/Eccleria/Sil-Afian))
 - Debug: add more logs about `emoteColor`, trying to fix ([#272](https://github.com/Eccleria/ewibot/issues/272)) and ([#376](https://github.com/Eccleria/ewibot/issues/376))
 - Fix: rare `polls` crash when vote `collector` fails with an unknow interaction ([#371](https://github.com/Eccleria/ewibot/issues/371)) ([#373](https://github.com/Eccleria/ewibot/pull/373))
@@ -59,7 +70,7 @@
 - Update: `hello` now react with bird emote if text is "coucou" ([#387](https://github.com/Eccleria/ewibot/issues/387)) ([#389](https://github.com/Eccleria/ewibot/pull/389))
 - Remove: all doc ([#395](https://github.com/Eccleria/ewibot/issues/395)) ([#398](https://github.com/Eccleria/ewibot/pull/398))
 
-## 6.5.1
+### 6.5.1
 - Fix a crash occuring when an pending `alavirien` has left the server when checking if matching criterias ([#353](https://github.com/Eccleria/ewibot/issues/353)) ([#357](https://github.com/Eccleria/ewibot/pull/357))
 - Fix: "[object Object]" written in some logs ([#364](https://github.com/Eccleria/ewibot/issues/364)) ([#365](https://github.com/Eccleria/ewibot/pull/365))
 - Fix: wrong color saved for marchombre backup after shuffle ([#358](https://github.com/Eccleria/ewibot/issues/358)) [#361](https://github.com/Eccleria/ewibot/pull/361)
@@ -79,13 +90,13 @@
 - Update: now use `AuditLogEvent` type from `discord.js` instead of strings ([#348](https://github.com/Eccleria/ewibot/issues/348)) ([#350](https://github.com/Eccleria/ewibot/pull/350))
 - Update: `guildBanAdd` `embed` now display banned user's Id ([#346](https://github.com/Eccleria/ewibot/issues/346)) ([#347](https://github.com/Eccleria/ewibot/pull/347))
 
-## 6.3.2
+### 6.3.2
 - Fix: rare case of `embed` being undefined during `processGeneralEmbed` ([#336](https://github.com/Eccleria/ewibot/issues/336)) ([#339](https://github.com/Eccleria/ewibot/pull/339))
 - Update: `/gift` ([#337](https://github.com/Eccleria/ewibot/pull/337)) ([#340](https://github.com/Eccleria/ewibot/pull/340))
 	- set dates to 2025
 	- message reception is now a real `Interval`
 
-## 6.3.1
+### 6.3.1
 - Fix: rare crash on unknown interaction reply ([#329](https://github.com/Eccleria/ewibot/issues/329)) ([#330](https://github.com/Eccleria/ewibot/pull/330))
 - Fix: crash on `/concrete` if user does not have a custom pp ([#332](https://github.com/Eccleria/ewibot/issues/332)) ([#333](https://github.com/Eccleria/ewibot/pull/333))
 - Update: `/polls` now uses "&" to separate emotes ([#328](https://github.com/Eccleria/ewibot/pull/328))
@@ -101,7 +112,7 @@
 - Update: `save-logs` now check next message if it's an attachment ([#303](https://github.com/Eccleria/ewibot/issues/303)) ([#309](https://github.com/Eccleria/ewibot/pull/309))
 - Update: `LuciferAge` set at 18yo ([#327](https://github.com/Eccleria/ewibot/pull/327))
 
-## 6.2.1
+### 6.2.1
 - Fix: `poll` now handle the case of a deleted pollMessage both at startup and running ([#308](https://github.com/Eccleria/ewibot/pull/308))
 
 ## 6.2.0
@@ -125,7 +136,7 @@
 - Update: `apologies` featuring "excuses" ([#288](https://github.com/Eccleria/ewibot/pull/288))
 - Update: `polls` max duration ([#299](https://github.com/Eccleria/ewibot/pull/299))
 
-## 6.0.0
+# 6.0.0
 - Core: reorganize functions and methods for consistency ([#247](https://github.com/Eccleria/ewibot/pull/247))
 	- admin/commands utils that are shared in another folder were moved in helpers utils file
 	- `Commons` class and some functions (`setupEmbed`, `finishEmbed`) were simplified
@@ -146,7 +157,7 @@
 - Feat: add `poll` ending time in a new embed ([#277](https://github.com/Eccleria/ewibot/issues/277))
 - Update: `concrete` and `vest` store pp hash in pic name for easier pic update ([#260](https://github.com/Eccleria/ewibot/pull/260))
 
-## 5.5.3
+### 5.5.3
 - Fix: wrong uptade value for PR ([#269](https://github.com/Eccleria/ewibot/pull/269)) ([#271](https://github.com/Eccleria/ewibot/pull/271)). ([#274](https://github.com/Eccleria/ewibot/pull/274))
 - Update: remove `messageUpdate` length filter which remove some important logs ([#269](https://github.com/Eccleria/ewibot/pull/269))
 - Update: `gift` ([#268](https://github.com/Eccleria/ewibot/issues/268)) ([#271](https://github.com/Eccleria/ewibot/pull/271))
@@ -154,10 +165,10 @@
 	- update dates to 2023 case
 	- `/gift accepting` now display full tag list if no `recipient` argument
 
-## 5.5.2
+### 5.5.2
 - Feat: optional `activity` for Halloween ([#262](https://github.com/Eccleria/ewibot/issues/262)) ([#263](https://github.com/Eccleria/ewibot/pull/263)) ([#264](https://github.com/Eccleria/ewibot/pull/264))
 
-## 5.5.1
+### 5.5.1
 - Fix: wrong `author` on some `onThreadCreate` log when `thread` is created ([#252](https://github.com/Eccleria/ewibot/issues/252)) ([#253](https://github.com/Eccleria/ewibot/pull/253))
 - Fix: multiple `poll` issues ([#240](https://github.com/Eccleria/ewibot/issues/240)) ([#254](https://github.com/Eccleria/ewibot/pull/254))
 	- error if user vote during `poll` closure
@@ -224,14 +235,14 @@
 - Remove: `twitter` unused code ([#205](https://github.com/Eccleria/ewibot/pull/205))
 - Remove: useless client attributes ([#205](https://github.com/Eccleria/ewibot/pull/205))
 
-## 5.0.1
+### 5.0.1
 - Fix: `botMessage` missing `setDefaultMemberPermission` ([#184](https://github.com/Eccleria/ewibot/pull/184))
 - Fix: wrong commons usage from `eventRoles` buttons ([#190](https://github.com/Eccleria/ewibot/pull/190))
 - Fix: wrong arg order when using `removeAlavirien` ([#191](https://github.com/Eccleria/ewibot/pull/191))
 - Fix: missing alavirien personality since 5.0.0 ([#193](https://github.com/Eccleria/ewibot/pull/193))
 - Fix: rare `Unknown interaction` with poll settings buttons ([#195](https://github.com/Eccleria/ewibot/pull/195))
 
-## 5.0.0
+# 5.0.0
 - New: `commons.js` file - `Class Commons` with same behaviour as `Class Personality` ([#138](https://github.com/Eccleria/ewibot/pull/138), [#181](https://github.com/Eccleria/ewibot/pull/181))
 - New: admin `/commands` `message send/reply` for dev usage ([#139](https://github.com/Eccleria/ewibot/pull/139))
 - Remove: `$commands` (birthday, concrete, help, ignoreUser, ignoreChannel, ping, reminder, roll) ([#134](https://github.com/Eccleria/ewibot/pull/134), [#137](https://github.com/Eccleria/ewibot/pull/137))
@@ -249,17 +260,17 @@
 - Update AdminLogs: ([#159](https://github.com/Eccleria/ewibot/pull/159))
 	- messageUpdate now with un/pinned author and message channel
 
-## 4.9.4
+### 4.9.4
 - Fix: filter ChannelLog channels without position change and not in bulk ([#180](https://github.com/Eccleria/ewibot/pull/180))
 - Fix: RoleLog filter roles with no position change ([#179](https://github.com/Eccleria/ewibot/pull/179))
 
-## 4.9.3
+### 4.9.3
 - Fix: missing frequency check for reducing April Fools react occurence
 
-## 4.9.2
+### 4.9.2
 - Upgrade: discord.js to 13.14, fixing ([#173](https://github.com/Eccleria/ewibot/issues/173))
 
-## 4.9.1
+### 4.9.1
 - Feat: new emote reaction on `reactionHandler`
 - Fix: rare case when `AuditLog.executor` is not retrieved
 - Fix: pronouns rare case with missing json. Add log for monitoring.
@@ -271,17 +282,17 @@
 - Feat: `/event-roles send` subcommand for event roles attribution
 - Fix: `$pronouns` with missing `currentServer` arg
 
-## 4.8.3
+### 4.8.3
 - Feat: guildMemberAdd now filter debug mode & test/prod
 - Update: channel permission overwrite logs now adapt text to added/removed permissions 
 
-## 4.8.2
+### 4.8.2
 - Disable: Twitter API no longer free, disabling Twitter link
 - Fix: alavirien checking wrong sentinelle member + not fetching old presentations
 - Fix: dbHelper `removeAlavirien` wrong param order in `checkDb`
 - Fix: handle empty twitter fetched data when is only retweets
 
-## 4.8.1
+### 4.8.1
 - Fix: activities updated with setInterval, wrongly used as setTimeout
 - Fix: giving alavirien role to sentinelle reacting and not to presenting user
 
@@ -323,7 +334,7 @@
 - Update: gift Christmas embed with correct fan-art
 - Fix: `/gift remove` cases that caused db error
 
-## 4.4.1
+### 4.4.1
 - Hotfix: removing defaultMemberPermission for `/gift` preventing every user from using it
 
 ## 4.4.0
@@ -365,11 +376,11 @@
 - Feat: `frequent logs` remover using db
 - Feat: `octagonalSign` detection and log
 
-## 4.0.1
+### 4.0.1
 - Update: pronouns with latests moderation choices
 - Update: Lucifer regex
 
-## 4.0.0
+# 4.0.0
 - Feat: admin logs
 - Feat: `pronouns` role attribution
 - Feat: add admin property to `Personality` class
@@ -384,7 +395,7 @@
 ## 3.5.0
 - Feat: add `leadApo` admin command
 
-## 3.4.1
+### 3.4.1
 - Fix: `sanitizePunctuation` with `replaceAll` typo
 
 ## 3.4.0
@@ -395,7 +406,7 @@
 - Fix: `onRemoveReminderReaction` useless client arg
 - Update: `readme`
 
-## 3.3.1
+### 3.3.1
 - Fix: missing spotify command in index.js
 - Fix: spotify errors
 - Fix: apology regex
@@ -416,10 +427,10 @@
 ## 2.2.0
 - Feat: `concrete` command
 
-## 2.1.2
+### 2.1.2
 - Fix: `spotify` personality
 
-## 2.1.1
+### 2.1.1
 - Fix: remove `reminder` dm possibility for further fix
 - Fix: `roll` wrong check + wrong value returned
 
@@ -428,17 +439,17 @@
 - Fix: `personality` typos
 - Update: adapt `birthday` to new command format 
 
-## 2.0.2
+### 2.0.2
 - Fix: `personality` missing args
 - Fix: `reminder`/`birthday` wrong personality arg used
 
-## 2.0.1
+### 2.0.1
 -Fix: personality normal `help` wrongly exploded on multiple lines
 
 ## 2.0.0
 - Feat: ewibot `personality`
 
-## 1.4.1
+### 1.4.1
 - Feat: add `birthday` date check for too old/young dates
 
 ## 1.4.0
@@ -454,7 +465,7 @@
 - Feat: add apology counting in `db`
 - Feat: add `db` update delayed by setInterval
 
-## 1.1.1
+### 1.1.1
 - Fix: Fix missing change of spotify remove emoji, modified in 1.1.0
 
 ## 1.1.0
@@ -462,8 +473,8 @@
 - Feat: add `reminder` command
 - Fix: `isAbcd` behaviour with unicode
 
-## 1.0.1
+### 1.0.1
 - Fix: rename `tslicheyeReactId` into `eyeReactId`
 
-## 1.0.0
+# 1.0.0
 - First instalment
