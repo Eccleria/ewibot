@@ -57,7 +57,8 @@ export const gifRecovery = (content) => {
   return null;
 };
 
-const apologyRegex = new RegExp( //regex for apology detection
+const apologyRegex = new RegExp(
+  //regex for apology detection
   /(d[ée]*[sz]ol*[eé]*[sr]?)|(dsl[eé]*)|(so?r+y)|(pardo+n+)|(navr[eé]+)|(excuse[zs]*)/gm,
 );
 
