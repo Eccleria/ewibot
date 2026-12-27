@@ -32,7 +32,7 @@ import {
   removeGiftUser,
   sendBotSpamEmbed,
 } from "../../helpers/index.js";
-import { COMMONS } from "../../classes/commons.js";
+import { COMMONS } from "../../classes/specific.js";
 import { PERSONALITY } from "../../classes/personality.js";
 
 export const giftButtonHandler = async (interaction) => {
@@ -194,7 +194,7 @@ export const setGiftTimeoutLoop = (client) => {
       const spamChannel = await fetchSpamThread(guild);
       const msg = "gift db should be cleaned";
       console.log(msg);
-      sendBotSpamEmbed(spamChannel, msg, COMMONS.getOk());
+      sendBotSpamEmbed(spamChannel, msg, COMMONS.getOK());
     }
   };
 

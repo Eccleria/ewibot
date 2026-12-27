@@ -15,7 +15,7 @@ import {
   isReleasedCommand,
   removeReminder,
 } from "./helpers/index.js";
-import { COMMONS } from "./classes/commons.js";
+import { COMMONS } from "./classes/specific.js";
 import { readContentAndReact } from "./fun.js";
 import { emojiInContentHandler, statsGifCount } from "./stats.js";
 import { PERSONALITY } from "./classes/personality.js";

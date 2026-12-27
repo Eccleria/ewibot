@@ -49,7 +49,7 @@ import {
 import { fetchSpamThread, getHelloGif, isProduction } from "./helpers/index.js";
 
 // jsons import
-import { COMMONS } from "./classes/commons.js";
+import { COMMONS } from "./classes/specific.js";
 
 // fun imports
 import { setActivity, updateActivity } from "./fun.js";
@@ -102,7 +102,7 @@ client.once(Events.ClientReady, async () => {
   // Bot init
   console.log("I am ready!");
   const embed = new EmbedBuilder()
-    .setColor(COMMONS.getOk())
+    .setColor(COMMONS.getOK())
     .setDescription("I am ready!")
     .setImage(getHelloGif());
   const server = isProduction ? COMMONS.getProd() : COMMONS.getTest();
