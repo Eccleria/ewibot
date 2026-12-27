@@ -6,7 +6,6 @@ import { COMMONS_Ewilib, Commons } from "ewilib";
 import { isProduction } from "../helpers/index.js";
 const specific = JSON.parse(readFileSync("static/specific.json"));
 
-
 /**
  * Class giving access to commons config data for all bot files,
  * combining commons data from Ewilib and specific config from
@@ -29,7 +28,7 @@ class Specific extends Commons {
 //Unique instance of Commons class, used in all files
 //NOTE: if there is any property with same name, specific.json overwrites
 export const COMMONS = new Specific(
-  { ...COMMONS_Ewilib.getTest(), ...specific.test }, 
-  { ...COMMONS_Ewilib.getProd(), ...specific.prod }, 
-  { ...COMMONS_Ewilib.getShared(), ...specific.shared }
+  { ...COMMONS_Ewilib.getTest(), ...specific.test },
+  { ...COMMONS_Ewilib.getProd(), ...specific.prod },
+  { ...COMMONS_Ewilib.getShared(), ...specific.shared },
 );
