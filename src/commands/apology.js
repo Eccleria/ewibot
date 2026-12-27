@@ -3,7 +3,7 @@ import { ApplicationCommandType } from "discord.js";
 import { interactionReply } from "ewilib";
 
 import { addApologyCount, isAdmin } from "../helpers/index.js";
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 import { PERSONALITY } from "../classes/personality.js";
 
 // APOLOGY

@@ -14,7 +14,7 @@ import {
 } from "ewilib";
 
 import { createButton } from "./utils.js";
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 import { PERSONALITY } from "../classes/personality.js";
 
 export const allRolesButtonHandler = async (interaction) => {

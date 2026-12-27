@@ -6,7 +6,7 @@ import { EmbedBuilder } from "discord.js";
 import { channelSend, fetchChannel } from "ewilib";
 import { TidyURL } from "tidy-url";
 
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 
 //#region API wrappers
 

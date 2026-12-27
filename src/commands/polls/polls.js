@@ -18,7 +18,7 @@ import {
   getPollFromTitle,
   getPollsTitles,
 } from "../../helpers/index.js";
-import { COMMONS } from "../../classes/commons.js";
+import { COMMONS } from "../../classes/specific.js";
 import { PERSONALITY } from "../../classes/personality.js";
 import { Poll, POLLS } from "../../classes/polls.js";
 

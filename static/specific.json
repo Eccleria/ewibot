@@ -2,7 +2,6 @@
   "test": {
     "name": "test",
     "guildId": "926909708072284170",
-    "alavirienRoleId": "981493533598961706",
     "allRoles": {
       "actus": "1409269356839567411",
       "reading": "1383499272011649094"
@@ -14,7 +13,6 @@
       "ewiyayReactId": "😄",
       "salimmdrReactId": "😂"
     },
-    "catsThreadId": "1137456643123183637",
     "cosmeticRoleHandle": {
       "channelId": "967059786644488192",
       "messageId": "973889029969936406"
@@ -27,7 +25,6 @@
       "jamBjornBeurre": "🧈",
       "jambonBeurre": "🥖"
     },
-    "panDuomReactId": "😠",
     "pronounsRoleHandleChannelId": "967059786644488192",
     "pronouns": {
       "agreements": {
@@ -71,16 +68,11 @@
         "name": "🔵",
         "color": "#3498db"
       }
-    },
-    "rudolphslichId": "1052970160903950346",
-    "sentinelleRoleId": "1043971181461651506",
-    "spamChannelId": "981478339439104090",
-    "spamThreadId": "1436743845646827520"
+    }
   },
   "prod": {
     "name": "prod",
     "guildId": "816961245743808582",
-    "alavirienRoleId": "826743423612092436",
     "allRoles": {
       "actus": "1476960762814664744",
       "reading": "1432003910167691285"
@@ -92,7 +84,6 @@
       "ewiyayReactId": "918249094391144469",
       "salimmdrReactId": "823904313792266250"
     },
-    "catsThreadId": "933456973591097415",
     "cosmeticRoleHandle": {
       "channelId": "974735995872350208",
       "messageId": "974736389914640464"
@@ -105,7 +96,6 @@
       "jamBjornBeurre": "933464636223791144",
       "jambonBeurre": "823904010335158323"
     },
-    "panDuomReactId": "826036478672109588",
     "pronounsRoleHandleChannelId": "974735995872350208",
     "pronouns": {
       "agreements": {
@@ -149,18 +139,11 @@
         "name": "🔵",
         "color": "#3498db"
       }
-    },
-    "rudolphslichId": "1050186232547790848",
-    "sentinelleRoleId": "816975096518279188",
-    "spamChannelId": "959168176908804106",
-    "spamThreadId": "1436742270878748702"
+    }
   },
   "shared": {
     "name": "shared",
-    "admins": ["290505766631112714"],
     "birdEmoji": "🐦",
-    "helloEmoji": "👋",
-    "LuciferId": "657498573222576148",
-    "removeEmoji": "❌"
+    "LuciferId": "657498573222576148"
   }
 }

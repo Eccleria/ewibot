@@ -6,7 +6,7 @@ import {
   hasApology,
   removePunctuation,
 } from "../helpers/index.js";
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 
 //#region LISTENERS
 

@@ -1,7 +1,7 @@
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { fetchGuild, fetchRole, interactionReply } from "ewilib";
 
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 import { PERSONALITY } from "../classes/personality.js";
 
 export const shuffleParam = {
