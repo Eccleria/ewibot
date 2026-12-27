@@ -68,9 +68,7 @@
         "name": "🔵",
         "color": "#3498db"
       }
-    },
-    "spamChannelId": "981478339439104090",
-    "spamThreadId": "1436743845646827520"
+    }
   },
   "prod": {
     "name": "prod",
@@ -141,9 +139,7 @@
         "name": "🔵",
         "color": "#3498db"
       }
-    },
-    "spamChannelId": "959168176908804106",
-    "spamThreadId": "1436742270878748702"
+    }
   },
   "shared": {
     "name": "shared",
