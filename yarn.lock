@@ -1899,8 +1899,9 @@ esutils@^2.0.2:
   integrity sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==
 
 "ewilib@https://github.com/Eccleria/ewilib":
-  version "0.1.0"
-  resolved "https://github.com/Eccleria/ewilib#7b3e6ca5f54ba45c708e1905dc93655be3f71ee3"
+  version "0.2.0"
+  uid bff32d03e9b4c695d19134d17fcceaafccd57ea4
+  resolved "https://github.com/Eccleria/ewilib#bff32d03e9b4c695d19134d17fcceaafccd57ea4"
   dependencies:
     discord-api-types "^0.38.37"
 
